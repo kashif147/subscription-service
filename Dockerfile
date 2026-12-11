@@ -5,8 +5,10 @@ RUN apk add --no-cache curl git
 
 WORKDIR /app
 
-COPY package*.json ./
-RUN npm install --omit=dev
+# Dependencies install from the committed lockfile (npm ci), so source + lockfile + image describe the
+# same dependency set (same fix as issue-service/events-service in Z9.1).
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 COPY . .
 
